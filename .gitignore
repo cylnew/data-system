@@ -1,0 +1,10 @@
+.venv/
+.runtime/
+.reference/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage*
+bookstore/reports/htmlcov/
+dist/

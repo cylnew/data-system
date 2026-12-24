@@ -1,0 +1,8 @@
+{
+  "serve_cli": "passed",
+  "health": {
+    "database": "postgresql",
+    "message": "ok"
+  },
+  "worker_cli": "Cancelled 0 overdue orders"
+}

@@ -1,0 +1,29 @@
+{
+  "source": "https://gitea.shuishan.net.cn/10225501413/CDMS.Xuan_ZHOU.2025Autumn.DaSE",
+  "commit": "8440d3063b6abd47e948d1841fc427d4fffa34f3",
+  "upstream_book_db_bytes": 0,
+  "files": {
+    "fe/test/gen_book_data.py": "03506aa0c0a9fe937741a74d4a19eacc2362ea7c0a4eab97a28d8a3ec69040ab",
+    "fe/test/test_add_book.py": "1ffb5d56a6f17f6eb8d1a72b1c0bad26c6a76d30b515990ac87423e8d66da882",
+    "fe/test/test_add_funds.py": "721f5e6ade0d8ac24e66c53f1bf81fd104a68a9e92a8df6d0322de4d364e5495",
+    "fe/test/test_add_stock_level.py": "b38023209e366a76f6d58f19ff2d29e41154042900fa6e7e0ee99a481ba2d750",
+    "fe/test/test_bench.py": "f26bf5a768b9c904195c0ac9a51ba0c6dafa7e0f2acd3da3fe8b05d9a0cabeea",
+    "fe/test/test_create_store.py": "3b614cfa2bb57edfedf31cc6e6f9dbac58cacd32f2b1c427b0bae2f1e05708d0",
+    "fe/test/test_login.py": "ef94446605f896d80f8d1009e11055433582635627b3f56f28b38eeeabc660ef",
+    "fe/test/test_new_order.py": "babe764b10883b3c66f820fb46c1320881351cb524063236d1c3dcd0e826c2cb",
+    "fe/test/test_password.py": "34c2d2f6a8665da14eeed43245366deb58206ee8d497fbcc4c3c47d799074076",
+    "fe/test/test_payment.py": "273ddc4563b4a0c3fcca35cd89fd6839780905a00fb89b2d130fd09ee5d7edf6",
+    "fe/test/test_register.py": "e6f43e79d6cf54b7a75a196c44e9e313fcd3bcc4385288e5da7a13328944d1f7",
+    "fe/access/__init__.py": "e69a48f0864dff33b0a0915dbbf3aaf62a71b721f0f67e8e31501afecf53ff26",
+    "fe/access/auth.py": "98e1cbf18d4149f3142aa779931c08c7072c7df4b795c4c1b2d66b842622e9dd",
+    "fe/access/book.py": "f4f12dd996a50a0a1e490f82e0a6025dceccc60d47be1de3fde4795127c5f9b1",
+    "fe/access/buyer.py": "193e9fa3647f00ac6841a35562025e6d9b4dd84b19ad0eeedd2449f5abf0e718",
+    "fe/access/new_buyer.py": "ae18a6e4970558d594f1559d8ae5324bd854f2048a14d407bb91b8eb1a6ba517",
+    "fe/access/new_seller.py": "759668579da27aa04da722fc5740c4c94274a6179ea9611cdce49ad3f5dfc46c",
+    "fe/access/seller.py": "7fc5d85ef145fa884850b90db201255b3dd8c82f0bc6ce79724045b29b30fc53",
+    "fe/bench/__init__.py": "e69a48f0864dff33b0a0915dbbf3aaf62a71b721f0f67e8e31501afecf53ff26",
+    "fe/bench/run.py": "771e15aa65905cf745220d101f79b1ae05766df897b45cc0cba256a6487dfc31",
+    "fe/bench/session.py": "0145489f104d86871fd280be40e60294362f08ecb931800d0dc3cf9e5672e34f",
+    "fe/bench/workload.py": "35dad238f888391dfe850f781ea6a9b153ec61a6c49cba7e6d4bf7d2d31280aa"
+  }
+}

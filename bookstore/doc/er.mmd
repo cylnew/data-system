@@ -1,0 +1,13 @@
+erDiagram
+    users ||--o{ sessions : authenticates
+    users ||--o{ stores : owns
+    users ||--o{ orders : buys
+    users ||--o{ wallet_entries : records
+    stores ||--o{ inventory : lists
+    books ||--o{ inventory : appears_in
+    books ||--o{ book_tags : tagged
+    books ||--o{ book_pictures : illustrated
+    stores ||--o{ orders : receives
+    orders ||--|{ order_items : contains
+    books ||--o{ order_items : referenced_by
+    orders |o--o{ wallet_entries : payment_entries

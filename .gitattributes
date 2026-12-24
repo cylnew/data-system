@@ -1,0 +1,4 @@
+# Preserve the exact upstream fixture bytes on every platform for manifest verification.
+bookstore/fe/test/*.py -text
+bookstore/fe/access/*.py -text
+bookstore/fe/bench/*.py -text

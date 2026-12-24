@@ -1,0 +1,310 @@
+{
+  "measured_at": "2026-12-21T09:31:40.899157+00:00",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "postgresql": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "workload": "real HTTP create+pay; 1 store, 1 book, 1 shared buyer",
+  "concurrency": 4,
+  "successful_order_payment_pairs": 40,
+  "elapsed_seconds": 5.349404699984007,
+  "pairs_per_second": 7.477467539541286,
+  "new_order": {
+    "mean_ms": 143.6008725024294,
+    "p95_ms": 308.2911999663338
+  },
+  "payment": {
+    "mean_ms": 373.06974249659106,
+    "p95_ms": 523.5345000401139
+  },
+  "final_balances": [
+    {
+      "user_id": "buyer",
+      "balance": 99600
+    },
+    {
+      "user_id": "seller",
+      "balance": 400
+    }
+  ],
+  "raw_samples": [
+    {
+      "order_id": "f83407c3-0a33-4781-93a6-b86734236053",
+      "new_order_ms": 15.594299999065697,
+      "payment_ms": 218.80999999120831
+    },
+    {
+      "order_id": "5df6bef9-ec8b-499b-8c39-86ce8adca23f",
+      "new_order_ms": 28.99929997511208,
+      "payment_ms": 534.8298000171781
+    },
+    {
+      "order_id": "af9607a7-dbfe-44ba-bbf8-a326cb369c57",
+      "new_order_ms": 19.22829996328801,
+      "payment_ms": 331.538200029172
+    },
+    {
+      "order_id": "ad4d07c9-537e-4caf-9843-ceb09a45c617",
+      "new_order_ms": 23.245099931955338,
+      "payment_ms": 438.6769999982789
+    },
+    {
+      "order_id": "a5545da9-cb70-4d98-915a-ca804bc1c96b",
+      "new_order_ms": 120.52680004853755,
+      "payment_ms": 332.42839993909
+    },
+    {
+      "order_id": "bc7d4f19-38a1-47ff-9500-b6830cff312c",
+      "new_order_ms": 215.86969995405525,
+      "payment_ms": 482.6229000464082
+    },
+    {
+      "order_id": "ed8e4f1d-64dd-49a3-9c2a-11b2478504c3",
+      "new_order_ms": 107.07870009355247,
+      "payment_ms": 363.14889998175204
+    },
+    {
+      "order_id": "d12c2acf-e86f-470c-a712-7faf2d74f470",
+      "new_order_ms": 9.124599979259074,
+      "payment_ms": 242.0305999694392
+    },
+    {
+      "order_id": "e9e141e8-6fcd-4c89-a6bc-3fbad1998861",
+      "new_order_ms": 11.508199968375266,
+      "payment_ms": 471.91389999352396
+    },
+    {
+      "order_id": "7cf73744-7eea-473c-9322-55ffe0f66e2b",
+      "new_order_ms": 359.8688000347465,
+      "payment_ms": 259.70920000690967
+    },
+    {
+      "order_id": "d4486d53-b7d9-4ac6-83ea-30353b55ce3f",
+      "new_order_ms": 250.81949995364994,
+      "payment_ms": 354.8791999928653
+    },
+    {
+      "order_id": "56764113-2e70-4a97-babc-1679f5299625",
+      "new_order_ms": 130.23180002346635,
+      "payment_ms": 567.4149999395013
+    },
+    {
+      "order_id": "2403229e-5a46-4a85-bcdd-cd0bc8f65a36",
+      "new_order_ms": 16.557900002226233,
+      "payment_ms": 458.61089997924864
+    },
+    {
+      "order_id": "9e33ea1a-a628-4a8b-8ff0-47f746ddbb2a",
+      "new_order_ms": 319.2235000897199,
+      "payment_ms": 321.02349994238466
+    },
+    {
+      "order_id": "d7ac24f9-9181-4c59-b5c0-9ba1d00eb43c",
+      "new_order_ms": 211.1371000064537,
+      "payment_ms": 225.18710000440478
+    },
+    {
+      "order_id": "1188ec8a-bf0d-4d72-a444-002e115832f1",
+      "new_order_ms": 110.58880004566163,
+      "payment_ms": 520.9239999530837
+    },
+    {
+      "order_id": "d7fe7242-6086-4bc1-879e-70e219b7855d",
+      "new_order_ms": 12.256799964234233,
+      "payment_ms": 414.61530001834035
+    },
+    {
+      "order_id": "210e13ce-adb3-4a7e-bee9-202295489bd4",
+      "new_order_ms": 304.8875000094995,
+      "payment_ms": 235.63869995996356
+    },
+    {
+      "order_id": "56d5ef92-7a51-42bf-ac6a-4e1eafe13303",
+      "new_order_ms": 207.43029995355755,
+      "payment_ms": 332.04530004877597
+    },
+    {
+      "order_id": "8028ec39-7647-4cdf-be50-2db84c9ef7be",
+      "new_order_ms": 111.29050003364682,
+      "payment_ms": 426.3964999699965
+    },
+    {
+      "order_id": "6c540812-f04d-438d-b1b1-6c38b1a71e07",
+      "new_order_ms": 17.625799984671175,
+      "payment_ms": 522.8098999941722
+    },
+    {
+      "order_id": "ff826e11-66fb-4bbb-ba90-a71d09c8a5a8",
+      "new_order_ms": 308.2911999663338,
+      "payment_ms": 234.14459999185055
+    },
+    {
+      "order_id": "68ebaccf-f457-46ea-8d33-09e706118120",
+      "new_order_ms": 213.6845999630168,
+      "payment_ms": 328.8181000389159
+    },
+    {
+      "order_id": "d776fc83-67df-4426-8765-0fdbba22d9c2",
+      "new_order_ms": 108.84040000382811,
+      "payment_ms": 436.2874000798911
+    },
+    {
+      "order_id": "ae8f1d54-8054-47e8-9493-2b47da1bb438",
+      "new_order_ms": 14.902999973855913,
+      "payment_ms": 523.5345000401139
+    },
+    {
+      "order_id": "5e424f3e-cccb-4cc0-883f-f5a16443c3d9",
+      "new_order_ms": 302.0912000210956,
+      "payment_ms": 425.1215000404045
+    },
+    {
+      "order_id": "ed2c2bdf-e1c2-4226-b4f7-1b77cec8e265",
+      "new_order_ms": 206.24639990273863,
+      "payment_ms": 324.3231000378728
+    },
+    {
+      "order_id": "d9961b6d-0c6d-4952-99ff-cba845afab14",
+      "new_order_ms": 109.78910000994802,
+      "payment_ms": 222.45609993115067
+    },
+    {
+      "order_id": "4f408e5e-829e-4d1b-8f05-eea1dfe6da2f",
+      "new_order_ms": 12.630300014279783,
+      "payment_ms": 518.2326999492943
+    },
+    {
+      "order_id": "566cbd70-9117-4027-abea-ab8a33a2f472",
+      "new_order_ms": 306.5655999816954,
+      "payment_ms": 409.02840008493513
+    },
+    {
+      "order_id": "1d96ed21-2271-451c-b3df-d699321bc4dd",
+      "new_order_ms": 202.3513000458479,
+      "payment_ms": 315.6176999909803
+    },
+    {
+      "order_id": "d77e8b46-ba3f-49f1-9786-58608886b556",
+      "new_order_ms": 107.92249999940395,
+      "payment_ms": 213.9481999911368
+    },
+    {
+      "order_id": "58fa44e2-4e65-4c60-91c0-ad3abf3c6b53",
+      "new_order_ms": 11.98190008290112,
+      "payment_ms": 507.79289996717125
+    },
+    {
+      "order_id": "98de8a2c-314b-4b89-a427-9ee8c90d6513",
+      "new_order_ms": 302.45580000337213,
+      "payment_ms": 223.22909999638796
+    },
+    {
+      "order_id": "d2def385-ab43-4f8e-bde7-c98adad746c2",
+      "new_order_ms": 211.95840009022504,
+      "payment_ms": 313.93299996852875
+    },
+    {
+      "order_id": "fcabb4f4-eb2d-4ef1-ab58-b679fbdc544b",
+      "new_order_ms": 107.35710000153631,
+      "payment_ms": 516.1984999431297
+    },
+    {
+      "order_id": "d8f62a95-4eae-4a51-a00f-3e97b04520da",
+      "new_order_ms": 8.086199988611042,
+      "payment_ms": 414.6056999452412
+    },
+    {
+      "order_id": "1bdfcfff-04c0-4bd4-a02b-4412b639eadf",
+      "new_order_ms": 302.2851999849081,
+      "payment_ms": 411.8088000686839
+    },
+    {
+      "order_id": "fcbf8c2d-ba57-4cd3-bc62-16700780ac48",
+      "new_order_ms": 199.9079999513924,
+      "payment_ms": 215.91270004864782
+    },
+    {
+      "order_id": "8ef3e25a-2f79-4013-910f-1901bb9ed67c",
+      "new_order_ms": 103.5934000974521,
+      "payment_ms": 312.54239997360855
+    }
+  ],
+  "search_corpus_rows": 20001,
+  "search_plan": [
+    {
+      "Plan": {
+        "Node Type": "Bitmap Heap Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "books",
+        "Alias": "books",
+        "Startup Cost": 13.35,
+        "Total Cost": 233.27,
+        "Plan Rows": 100,
+        "Plan Width": 10,
+        "Actual Startup Time": 0.018,
+        "Actual Total Time": 0.019,
+        "Actual Rows": 1.0,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Recheck Cond": "(search_all @@ '''topic19999'''::tsquery)",
+        "Rows Removed by Index Recheck": 0,
+        "Exact Heap Blocks": 1,
+        "Lossy Heap Blocks": 0,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Index Name": "books_search_all",
+            "Startup Cost": 0.0,
+            "Total Cost": 13.33,
+            "Plan Rows": 100,
+            "Plan Width": 0,
+            "Actual Startup Time": 0.013,
+            "Actual Total Time": 0.013,
+            "Actual Rows": 1.0,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Index Cond": "(search_all @@ '''topic19999'''::tsquery)",
+            "Index Searches": 1,
+            "Shared Hit Blocks": 3,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 38,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.22,
+      "Triggers": [],
+      "Execution Time": 0.032
+    }
+  ]
+}
