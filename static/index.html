@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新豆瓣 · 发现好作品</title><style>
+:root{font-family:Inter,"Microsoft YaHei",sans-serif;color:#20251f;background:#f5f6f2}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #e2e6de;position:sticky;top:0;z-index:2}.bar{max-width:1080px;margin:auto;padding:14px 18px;display:flex;gap:18px;align-items:center}.brand{font-size:22px;font-weight:800;color:#187b59}.bar input{flex:1;min-width:140px}input,select,textarea,button{font:inherit;border:1px solid #d4dbd3;border-radius:9px;padding:9px 11px;background:white}button{cursor:pointer;background:#197b59;color:white;border:0}button.secondary{background:#eef3ee;color:#246246;border:1px solid #d9e5dc}main{max-width:1080px;margin:24px auto;padding:0 18px}.layout{display:grid;grid-template-columns:1fr 285px;gap:22px}.panel,.card{background:#fff;border:1px solid #e4e9e2;border-radius:14px;padding:18px;margin-bottom:14px}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.card h3{margin:0 0 7px}.muted{color:#78827b;font-size:13px}.tag{display:inline-block;padding:3px 8px;background:#edf5ef;color:#39714e;border-radius:14px;margin:4px 4px 0 0;font-size:12px}.work{cursor:pointer}.work:hover{border-color:#91b7a0;transform:translateY(-1px)}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.hidden{display:none}.reviews{border-top:1px solid #edf0ec;margin-top:12px;padding-top:9px}textarea{width:100%;min-height:72px;margin:7px 0}dialog{border:0;border-radius:15px;width:min(680px,94vw);max-height:90vh;overflow:auto;box-shadow:0 20px 80px #24352b55}dialog::backdrop{background:#18251d88}.auth{display:flex;gap:6px;align-items:center}.auth input{width:110px}.notice{padding:8px 12px;color:#246246}.badge{background:#edf5ef;padding:5px 9px;border-radius:20px}.small{font-size:12px}section h2{margin-top:0}@media(max-width:760px){.layout{grid-template-columns:1fr}.bar{flex-wrap:wrap}.auth{width:100%;flex-wrap:wrap}.auth input{flex:1}}
+summary{cursor:pointer;padding:6px 0}#sheetBody,.reviews,#meRecords{overflow-wrap:anywhere}#sheet{width:min(480px,90vw)}</style></head><body><header><div class="bar"><span class="brand">新豆瓣</span><input id="search" placeholder="搜索电影 / 图书"><select id="category"><option value="">全部类型</option><option value="movie">电影</option><option value="book">图书</option><option value="tv">剧集</option><option value="music">音乐</option></select><select id="tag"><option value="">全部标签</option></select><button id="searchBtn">搜索</button><div class="auth" id="auth"><input id="username" placeholder="用户名"><input id="password" type="password" placeholder="密码"><input id="nickname" placeholder="昵称（注册用）"><button id="register">注册</button><button id="login">登录</button></div><div id="userBox" class="hidden"></div></div></header>
+<main><div id="notice" class="notice"></div><div class="layout"><section><div class="panel row"><div><h2>发现作品</h2><div class="muted">浏览、搜索、按标签筛选，登录后可评分和互动</div></div><select id="sort"><option value="new">最新收录</option><option value="rating">高分优先</option><option value="title">名称排序</option></select></div><div id="works" class="grid"></div><div class="panel"><h2>高分榜</h2><div id="ranking"></div></div></section><aside><div class="panel"><h2>账户</h2><p class="muted">注册后可评分、标记状态、创建片单、点赞和关注。</p><div id="meRecords" class="small"></div></div><div class="panel"><h2>公开片单</h2><div id="lists"></div><div id="listCreate" class="hidden"><input id="listName" placeholder="片单名称"><textarea id="listDesc" placeholder="简介"></textarea><button id="createList">创建片单</button></div></div><div class="panel"><h2>关注动态</h2><div id="feed" class="small muted">登录后查看关注用户的最新影评</div></div></aside></div></main>
+<dialog id="detail"><div class="row"><h2 id="dtitle"></h2><button class="secondary" onclick="detail.close()">关闭</button></div><div id="dmeta" class="muted"></div><div id="dtags"></div><div id="dsummary"></div><div id="dstats" class="badge"></div><div id="reviewForm" class="hidden"><h3>写评分 / 短评</h3><select id="rating"><option value="">不评分</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><textarea id="reviewText" placeholder="写下你的短评"></textarea><button id="saveReview">保存</button><button class="secondary" id="deleteReview">删除我的评分/短评</button><select id="status"><option value="">标记状态</option><option>想看</option><option>在看</option><option>看过</option></select><button class="secondary" id="saveStatus">保存状态</button><div class="reviews"><h3>添加到我的片单</h3><select id="myLists"><option value="">请选择片单</option></select><input id="recommendation" placeholder="推荐语"><button class="secondary" id="addToList">添加作品</button></div></div><h3>短评</h3><div id="dreviews"></div></dialog>
+<dialog id="sheet"><form method="dialog"><button class="secondary">关闭</button></form><div id="sheetBody"></div></dialog>
+<script>
+const $=id=>document.getElementById(id);let current=null,activeWork=null;
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});let x={};try{x=await r.json()}catch{}if(!r.ok)throw Error(x.detail||'请求失败');return x}function msg(t){$('notice').textContent=t;setTimeout(()=>{$('notice').textContent=''},3500)}
+async function loadTags(){let a=await api('/api/works');let tags=[...new Set(a.flatMap(x=>x.tags))].sort();$('tag').innerHTML='<option value="">全部标签</option>'+tags.map(t=>`<option>${t}</option>`).join('')}
+async function loadWorks(){try{let p=new URLSearchParams({q:$('search').value,tag:$('tag').value,category:$('category').value,sort:$('sort').value});let a=await api('/api/works?'+p);$('works').innerHTML=a.map(w=>`<article class="card work" onclick="openWork(${w.id})"><div class="row"><h3>${esc(w.title)}</h3><span class="badge">${w.average_rating??'暂无评分'}</span></div><div class="muted">${esc(w.creators||'')} · ${w.release_date||''} · ${w.rating_count} 人评分</div><div>${w.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><p>${esc(w.summary.slice(0,90))}${w.summary.length>90?'…':''}</p></article>`).join('')||'<div class="panel">没有找到匹配作品</div>'}catch(e){msg(e.message)}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function openWork(id){activeWork=id;try{let w=await api('/api/works/'+id);if(current){try{let rec=await api('/api/me/records');let mine=rec.reviews.find(x=>x.work_id===id);$('rating').value=mine?.rating??'';$('reviewText').value=mine?.content??'';let mark=rec.statuses.find(x=>x.work_id===id);$('status').value=mark?.status??''}catch{}}$('dtitle').textContent=w.title;$('dmeta').textContent=[w.category,w.release_date,w.creators,w.source_rating!=null?`豆瓣 ${w.source_rating}/10`:""].filter(Boolean).join(' · ');$('dtags').innerHTML=w.tags.map(t=>`<span class="tag">${esc(t.name)}</span>`).join('');$('dsummary').textContent=[w.summary,w.source_quote?'豆瓣榜单短句 · '+w.source_quote:''].filter(Boolean).join(' ｜ ');
+if(w.source_comments?.length){
+ const section=document.createElement('section');
+ const title=document.createElement('strong');
+ title.textContent='豆瓣公开短评（'+w.source_comments.length+'）';
+ section.append(title);
+ for(const text of w.source_comments){
+  const line=document.createElement('p');
+  line.textContent=text;
+  section.append(line);
+ }
+ $('dsummary').append(section);
+}
+$('dstats').textContent=`站内均分（5 星制） ${w.average_rating??'暂无'} · ${w.rating_count} 人评分 · 星级分布 ${[1,2,3,4,5].map(n=>`${n}星${w['stars_'+n]}`).join(' / ')}`;$('dreviews').innerHTML=w.reviews.map(r=>`<div class="reviews"><div class="row"><b>${esc(r.nickname)}</b><span>${r.rating?`${r.rating} 星`:''} · ${r.like_count} 有用</span></div><p>${esc(r.content)}</p>${current&&r.user_id!==current.id?`<button class="secondary" onclick="like(${r.id})">点赞 / 取消</button> <button class="secondary" onclick="follow(${r.user_id})">关注 / 取消关注</button>`:''}</div>`).join('')||'<p class="muted">还没有短评</p>';$('reviewForm').classList.toggle('hidden',!current);$('detail').showModal()}catch(e){msg(e.message)}}
+async function like(id){try{await api('/api/reviews/'+id+'/like',{method:'PUT'});await openWork(activeWork)}catch(e){msg(e.message)}}
+async function follow(id){try{let x=await api('/api/users/'+id+'/follow',{method:'PUT'});await records();msg(x.following?'已关注':'已取消关注')}catch(e){msg(e.message)}}
+async function refresh(){await loadWorks();let a=await api('/api/rankings');$('ranking').innerHTML=a.map((x,i)=>`<div class="row"><span>${i+1}. <a href="#" onclick="openWork(${x.id});return false">${esc(x.title)}</a></span><span>${x.average_rating} (${x.rating_count})</span></div>`).join('')||'<div class="muted">用户评分后显示榜单</div>';let lists=await api('/api/lists');$('lists').innerHTML=lists.map(l=>`<p><a href="#" onclick="openList(${l.id});return false">${esc(l.name)}</a> · ${esc(l.nickname)} <span class="muted">${l.item_count} 部</span></p>`).join('')||'<span class="muted">暂无公开片单</span>'}
+async function openList(id){
+ try{
+  const l=await api('/api/lists/'+id);
+  const mine=current?.id===l.user_id;
+  $('sheetBody').innerHTML=`<h2>${esc(l.name)}</h2><p>${esc(l.nickname)} · ${new Date(l.created_at).toLocaleDateString()}</p>
+   <p>${esc(l.description)}</p>`+l.items.map(w=>`<section class="reviews"><strong>${esc(w.title)}</strong>
+   <p>${esc(w.recommendation)}</p>${mine?`<button class="secondary" onclick="removeFromList(${id},${w.id})">移除作品</button>`:''}</section>`).join('')+
+   (l.items.length?'':'<p>片单暂无作品</p>')+(mine?`<button onclick="removeFromList(${id})">删除片单</button>`:'');
+  if(!$('sheet').open)$('sheet').showModal();
+ }catch(e){msg(e.message)}
+}
+async function removeFromList(id,work){
+ if(!confirm(work?'确定从片单中移除这部作品？':'确定删除整个片单？'))return;
+ try{
+  await api('/api/lists/'+id+(work?'/items/'+work:''),{method:'DELETE'});
+  if(work)await openList(id);else $('sheet').close();
+  await refresh();await records();
+ }catch(e){msg(e.message)}
+}
+$('searchBtn').onclick=refresh;$('search').onkeydown=e=>{if(e.key==='Enter')refresh()};$('tag').onchange=refresh;$('category').onchange=refresh;$('sort').onchange=refresh;
+$('register').onclick=async()=>{try{await api('/api/register',{method:'POST',body:JSON.stringify({username:$('username').value,password:$('password').value,nickname:$('nickname').value||$('username').value})});msg('注册成功，请登录')}catch(e){msg(e.message)}};
+$('login').onclick=async()=>{try{current=await api('/api/login',{method:'POST',body:JSON.stringify({username:$('username').value,password:$('password').value})});await loggedIn()}catch(e){msg(e.message)}};
+async function loggedIn(){ $('auth').classList.add('hidden');$('userBox').classList.remove('hidden');$('userBox').innerHTML=`<span class="badge">${esc(current.nickname)}</span> <button class="secondary" id="logout">退出</button>`;$('logout').onclick=async()=>{await api('/api/logout',{method:'POST'});current=null;$('auth').classList.remove('hidden');$('userBox').classList.add('hidden');$('reviewForm').classList.add('hidden');$('listCreate').classList.add('hidden');$('meRecords').replaceChildren();$('feed').textContent='登录后查看关注用户的最新影评';$('myLists').replaceChildren();$('password').value='';msg('已退出')};$('listCreate').classList.remove('hidden');await records() }
+async function records(){
+ if(!current)return;
+ try{
+  const user=current.id;
+  const [x,s,f]=await Promise.all([api('/api/me/records'),api('/api/users/'+user+'/social'),api('/api/me/feed')]);
+  if(current?.id!==user)return;
+  const selected=$('myLists').value;
+  $('myLists').innerHTML='<option value="">请选择片单</option>'+x.lists.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+  if(x.lists.some(l=>String(l.id)===selected))$('myLists').value=selected;
+  const group=(label,rows,render)=>`<details><summary>${label}（${rows.length}）</summary>${rows.map(r=>'<p>'+render(r)+'</p>').join('')||'暂无记录'}</details>`;
+  const work=r=>`<button class="secondary" onclick="openWork(${r.work_id})">${esc(r.title)}</button> `;
+  $('meRecords').innerHTML=group('我的评价',x.reviews,r=>work(r)+(r.rating?r.rating+' 星 ':'')+esc(r.content))+
+   group('观看状态',x.statuses,r=>work(r)+esc(r.status))+
+   group('我的片单',x.lists,l=>`<button class="secondary" onclick="openList(${l.id})">${esc(l.name)}</button>`)+
+   group('我的关注',s.following,u=>`${esc(u.nickname)} <button onclick="follow(${u.id})">取消关注</button>`)+
+   group('我的粉丝',s.followers,u=>esc(u.nickname));
+  $('feed').innerHTML=f.map(r=>`<p>${esc(r.nickname)} · ${work(r)}${r.rating?r.rating+' 星 ':''}${esc(r.content)}</p>`).join('')||'暂无关注动态';
+ }catch(e){msg(e.message)}
+}
+$('saveReview').onclick=async()=>{try{await api(`/api/works/${activeWork}/review`,{method:'PUT',body:JSON.stringify({rating:$('rating').value?Number($('rating').value):null,content:$('reviewText').value})});msg('保存成功');await openWork(activeWork);await refresh();await records()}catch(e){msg(e.message)}};
+$('deleteReview').onclick=async()=>{try{await api(`/api/works/${activeWork}/review`,{method:'DELETE'});msg('已删除');await openWork(activeWork);await refresh();await records()}catch(e){msg(e.message)}};
+$('saveStatus').onclick=async()=>{try{await api(`/api/works/${activeWork}/status`,{method:'PUT',body:JSON.stringify({status:$('status').value})});await records();msg('状态已保存')}catch(e){msg(e.message)}};
+$('addToList').onclick=async()=>{try{if(!$('myLists').value)throw Error('请先选择片单');await api('/api/lists/'+$('myLists').value+'/items',{method:'POST',body:JSON.stringify({work_id:activeWork,recommendation:$('recommendation').value})});msg('作品已加入片单');await refresh()}catch(e){msg(e.message)}};
+$('createList').onclick=async()=>{try{await api('/api/lists',{method:'POST',body:JSON.stringify({name:$('listName').value,description:$('listDesc').value,is_public:true})});msg('片单已创建');$('listName').value='';$('listDesc').value='';await refresh();await records()}catch(e){msg(e.message)}};
+(async()=>{try{current=await api('/api/me');await loggedIn()}catch{}await loadTags();await refresh()})().catch(e=>msg(e.message));
+</script></body></html>
